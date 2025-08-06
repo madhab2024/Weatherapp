@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="{% static 'weatherapp/style.css' %}">
+</head>
+<body style="margin:0;">
+  {% if image_url %}
+    <div class="background" style="background-image: url('{{ image_url }}');"></div>
+  {% endif %}
+
+  <div class="overlay">
+    <div class="container">
+      <h1>Weather in {{ city }}</h1>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter City Name" value="{{ city }}" required>
+        <button type="submit">Get Weather</button>
+      </form>
+
+      <div class="weather-box">
+        <p>{{ day }}</p>
+        <div class="weather-icon">
+          <img src="http://openweathermap.org/img/wn/{{ icon }}@2x.png" alt="Weather icon">
+        </div>
+        <h2>{{ temp }}°C</h2>
+        <p>{{ description }}</p>
+      </div>
+
+      {% if messages %}
+        <div class="error-box">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
